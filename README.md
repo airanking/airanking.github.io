@@ -72,4 +72,10 @@ Español  https://www.hvoyai.com/es/sites/9527codes/
 
 使用 `main` 分支、仓库根目录部署。`.github/workflows/update-site.yml` 每天 UTC 03:23 同步公开数据、构建、测试并提交变化，也支持手动触发。生成清单覆盖俄语、指南、搜索词汇、404、robots 和压缩 CSS。
 
-保留 `.nojekyll` 和 `BingSiteAuth.xml` 等站点运行文件。开发修改不等于已发布；需要按项目正常流程提交并推送。
+保留 `.nojekyll`、`BingSiteAuth.xml` 和根目录的 IndexNow 验证文件。开发修改不等于已发布；需要按项目正常流程提交并推送。
+
+### IndexNow
+
+`Notify IndexNow` 在 `main` 的 GitHub Pages 部署成功后运行。首次提交 sitemap 中的所有规范 URL，此后与上次成功提交的版本比较，只通知新增、更新或删除的页面；无变化则不请求接口。每次发送前都会读取线上密钥文件并校验内容。HTTP 200 表示已接收，202 表示已接收、等待密钥验证，两者都不保证收录。
+
+在 Actions 中手动运行 `Notify IndexNow` 可重新全量提交（请先确认 `main` 已发布）。本地可用 `python3 scripts/indexnow.py --full --dry-run` 预览全站数量，或用 `--base <上次提交的 SHA> --dry-run` 检查增量；预览不发送网络请求。
