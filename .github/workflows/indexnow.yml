@@ -33,12 +33,26 @@ jobs:
           key: indexnow-main-v1-${{ github.run_id }}-${{ github.run_attempt }}
           restore-keys: indexnow-main-v1-
 
-      - name: Submit published URLs
+      - name: Wait for the public verification file
         run: |
-          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch || ! -s .indexnow-revision ]]; then
+          key=ab4fe23284f24651a3e692116b180b55
+          for delay in 5 10 20 40 60; do
+            if curl -fsS --max-time 15 "https://airanking.github.io/$key.txt" | cmp -s - "$key.txt"; then
+              exit 0
+            fi
+            sleep "$delay"
+          done
+          exit 1
+
+      - name: Submit published URLs
+        shell: bash
+        run: |
+          if [[ "$GITHUB_EVENT_NAME" == workflow_dispatch ]]; then
             python3 scripts/indexnow.py --full
           else
-            base=$(<.indexnow-revision)
+            checkpoint=.indexnow-revision
+            [[ -s "$checkpoint" ]] || checkpoint=scripts/indexnow-baseline.txt
+            base=$(<"$checkpoint")
             [[ "$base" =~ ^[0-9a-f]{40}$ ]]
             git fetch --no-tags --depth=1 origin "$base"
             python3 scripts/indexnow.py --base "$base"
