@@ -1,6 +1,6 @@
 export const TEXT = {
   en: {
-    ranking: "Rankings", topics: "Model index", method: "Methodology", guides: "Guides", vocabulary: "Search vocabulary", language: "Language", skip: "Skip to main content",
+    ranking: "Rankings", topics: "Model index", topicSuffix: "API relay ranking", topicHeroEm: "Ranking and data checks", method: "Methodology", guides: "Guides", vocabulary: "Search vocabulary", language: "Language", skip: "Skip to main content",
     homeTitle: "Compare AI API providers", homeH1: "Better questions.", homeEm: "Better AI choices.",
     lead: "Compare AI API services with transparent scores, public evidence and practical buying guides. Build a shortlist, understand the gaps, then test what matters to you.",
     viewTable: "Explore the rankings", viewMethod: "How scoring works", collected: "Public listings", snapshot: "Data snapshot", page: "Page", range: "Records", updated: "Snapshot date",
@@ -14,7 +14,7 @@ export const TEXT = {
     footer: "An index for informed decisions, not a promise of performance. Compare the evidence. Test with a small balance. Keep a backup.", source: "Source dataset", top: "Back to top", noResults: "No records", faq: "Questions before you commit", guideLabel: "Practical guide", readTime: "Decision notes", unknownPayment: "Other source-listed method; confirm with the provider", units: { ms: "ms", s: "s" },
   },
   es: {
-    ranking: "Ranking", topics: "Modelos", method: "Metodología", guides: "Guías", vocabulary: "Vocabulario de búsqueda", language: "Idioma", skip: "Saltar al contenido principal",
+    ranking: "Ranking", topics: "Modelos", topicSuffix: "ranking de relays de API", topicHeroEm: "Ranking y verificación de datos", method: "Metodología", guides: "Guías", vocabulary: "Vocabulario de búsqueda", language: "Idioma", skip: "Saltar al contenido principal",
     homeTitle: "Compara proveedores de API de IA", homeH1: "Mejores preguntas.", homeEm: "Mejores decisiones de IA.",
     lead: "Compara servicios de API de IA con puntuaciones transparentes, datos públicos y guías prácticas. Prepara una lista, identifica lo que falta y prueba lo que necesitas.",
     viewTable: "Explorar el ranking", viewMethod: "Cómo se calcula", collected: "Registros públicos", snapshot: "Instantánea de datos", page: "Página", range: "Registros", updated: "Fecha de los datos",
@@ -28,7 +28,7 @@ export const TEXT = {
     footer: "Un índice para decidir con información, no una promesa de rendimiento. Compara los datos, prueba con un saldo pequeño y conserva una alternativa.", source: "Conjunto de datos de origen", top: "Volver arriba", noResults: "Sin registros", faq: "Preguntas antes de decidir", guideLabel: "Guía práctica", readTime: "Notas para decidir", unknownPayment: "Otro método registrado; confirma con el proveedor", units: { ms: "ms", s: "s" },
   },
   ru: {
-    ranking: "Рейтинг", topics: "Модели", method: "Методика", guides: "Руководства", vocabulary: "Поисковые термины", language: "Язык", skip: "Перейти к содержанию",
+    ranking: "Рейтинг", topics: "Модели", topicSuffix: "рейтинг релеев API", topicHeroEm: "Рейтинг и проверка данных", method: "Методика", guides: "Руководства", vocabulary: "Поисковые термины", language: "Язык", skip: "Перейти к содержанию",
     homeTitle: "Сравнение поставщиков API для ИИ", homeH1: "Точные вопросы.", homeEm: "Осознанный выбор ИИ.",
     lead: "Сравнивайте сервисы API для ИИ по открытым данным, прозрачной оценке и практическим руководствам. Составьте список, выявите пробелы и проверьте важные для вас задачи.",
     viewTable: "Смотреть рейтинг", viewMethod: "Как устроена оценка", collected: "Открытые записи", snapshot: "Снимок данных", page: "Страница", range: "Записи", updated: "Дата снимка",
@@ -42,15 +42,15 @@ export const TEXT = {
     footer: "Справочник для осознанного выбора, а не гарантия качества. Сравните данные, начните с небольшой суммы и сохраните запасной вариант.", source: "Исходный набор данных", top: "Наверх", noResults: "Нет записей", faq: "Вопросы перед выбором", guideLabel: "Практическое руководство", readTime: "Заметки для выбора", unknownPayment: "Другой способ из источника; уточните у поставщика", units: { ms: "мс", s: "с" },
   },
   zh: {
-    ranking: "数据榜", topics: "模型索引", method: "评分方法", guides: "选型指南", vocabulary: "搜索词汇", language: "语言", skip: "跳到主要内容",
-    homeTitle: "比较 AI API 服务商", homeH1: "问对问题，", homeEm: "再选择 AI 服务。",
-    lead: "用透明评分、公开资料和实用指南比较 AI API 服务。先建立候选清单，了解信息缺口，再验证真正影响你业务的能力。",
+    ranking: "数据榜", topics: "模型索引", topicSuffix: "中转站排名", topicHeroEm: "中转站排名与数据复核", method: "评分方法", guides: "选型指南", vocabulary: "搜索词汇", language: "语言", skip: "跳到主要内容",
+    homeTitle: "AI 中转站排名规则与数据榜｜统一评分·可复核（2026）", homeH1: "AI 中转站排名", homeEm: "数据榜与评分规则",
+    lead: "用一套公开公式给中转站排名：在线率、延迟、评价、模型覆盖、支付、退款与发票各占固定权重，缺失字段不记零分。评分覆盖度与缺失值处理方式一并公布，每个名次都能对着公开字段逐条复算。",
     viewTable: "浏览数据榜", viewMethod: "了解评分方式", collected: "公开收录", snapshot: "数据快照", page: "页码", range: "记录范围", updated: "快照日期",
-    rankingTitle: "让证据并排，而不是让宣传竞争", tableCaption: "AI API 服务商第 {first}–{last} 条，共 {total} 条", rank: "排名", provider: "服务商与资料", score: "数据评分", coverage: "覆盖度", uptime: "来源在线率", latency: "来源延迟", models: "模型", reviews: "评价", policy: "服务条款", visit: "查看来源", profile: "服务商详情",
+    rankingTitle: "中转站排名：让证据并排，而不是让宣传竞争", tableCaption: "AI API 服务商第 {first}–{last} 条，共 {total} 条", rank: "排名", provider: "服务商与资料", score: "数据评分", coverage: "覆盖度", uptime: "来源在线率", latency: "来源延迟", models: "模型", reviews: "评价", policy: "服务条款", visit: "查看来源", profile: "中转站档案",
     pending: "未记录", yes: "支持", no: "不支持", refund: "退款", invoice: "发票", payments: "支付方式", established: "记录的成立日期", previous: "上一页", next: "下一页", back: "返回榜单",
-    topicsTitle: "从你需要的模型出发", topicsLead: "这些清单由关键词匹配形成，不是经过验证的兼容列表。付款前请核实具体模型 ID、接口协议和账户限制。", matches: "条资料匹配", viewTopic: "查看模型专题", empty: "本次快照没有匹配记录。你仍可使用下方检查清单独立核验候选服务。",
+    topicsTitle: "按模型查看中转站排名", topicsLead: "这些清单由关键词匹配形成，不是经过验证的兼容列表。付款前请核实具体模型 ID、接口协议和账户限制。", matches: "条资料匹配", viewTopic: "查看模型专题", empty: "本次快照没有匹配记录。你仍可使用下方检查清单独立核验候选服务。",
     evidence: "在线率和延迟来自来源数据快照，未提供测量窗口、地区和样本量。AI Ranking 未对这些服务进行独立实时监测。",
-    methodTitle: "排名是如何计算的", methodLead: "用确定性公式整理不完整的公开记录。评分不是服务商认证，也不能预测你的请求是否成功。",
+    methodTitle: "中转站排名规则：统一评分公式与字段说明", methodLead: "在线率、延迟、评价、模型覆盖、支付、退款与发票的评分权重，归一化边界，缺失值处理，覆盖度收缩，确定性排序与平局处理全部公开，按此公式可以逐条复算每个名次。评分不是服务商认证，也不能预测你的请求是否成功。",
     detailTitle: "公开记录", detailLead: "基于来源字段独立组织的信息，不代表对服务商的背书。", sourcePage: "查看来源详情", modelsList: "收录的模型标签", missingModels: "未记录模型标签。模型数量本身不能证明接口兼容。",
     scoreSentence: (s) => `公开数据综合分 ${s.score}，加权字段覆盖 ${s.coverage}%。`, performance: (s) => `来源在线率 ${s.uptime}；来源延迟 ${s.latency}。`,
     footer: "帮助你判断的资料索引，而不是性能承诺。先核实证据，小额验证，并保留备用服务。", source: "来源数据集", top: "返回顶部", noResults: "暂无记录", faq: "选择之前，先问这些问题", guideLabel: "实用指南", readTime: "选型笔记", unknownPayment: "其他来源支付方式，请向服务商确认", units: { ms: "毫秒", s: "秒" },
