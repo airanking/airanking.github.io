@@ -11,7 +11,7 @@ const MINIFIED_STYLES_PATH = path.join(ROOT, "assets", "styles.min.css");
 const SOURCE_URL = process.env.DATA_SOURCE_URL
   || "https://raw.githubusercontent.com/hvoyai/awesome-ai-api/main/data.json";
 const ORIGIN = "https://airanking.github.io";
-const SITE_NAME = "AI 中转站推荐";
+const SITE_NAME = "AI 中转站数据榜";
 const BAIDU_TONGJI_SCRIPT = [
   "<script>",
   "var _hmt = _hmt || [];",
@@ -539,9 +539,9 @@ function pageRelations(page, totalPages, pathForPage = pagePath) {
 
 function renderBreadcrumbs(page, root) {
   if (page === 1) {
-    return '<nav class="breadcrumbs" aria-label="面包屑"><span aria-current="page">AI 中转站推荐</span></nav>';
+    return `<nav class="breadcrumbs" aria-label="面包屑"><span aria-current="page">${SITE_NAME}</span></nav>`;
   }
-  return `<nav class="breadcrumbs" aria-label="面包屑"><a href="${root}/">AI 中转站推荐</a><span aria-hidden="true">/</span><span aria-current="page">第 ${page} 页</span></nav>`;
+  return `<nav class="breadcrumbs" aria-label="面包屑"><a href="${root}/">${SITE_NAME}</a><span aria-hidden="true">/</span><span aria-current="page">第 ${page} 页</span></nav>`;
 }
 
 function renderPagination(current, total, pathForPage = pagePath, label = "榜单分页") {
@@ -603,14 +603,14 @@ ${cards}
 function renderTopicStructuredData({ topic, canonical, title, description, sites, totalMatches, updatedDate }) {
   const faq = topicFaq(topic);
   const graph = [{
-    "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: "AI 中转站推荐", inLanguage: "zh-CN",
+    "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: SITE_NAME, inLanguage: "zh-CN",
   }, {
     "@type": "CollectionPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description,
     dateModified: updatedDate, inLanguage: "zh-CN", isPartOf: { "@id": `${ORIGIN}/#website` },
     breadcrumb: { "@id": `${canonical}#breadcrumb` }, mainEntity: { "@id": `${canonical}#ranking` },
   }, {
     "@type": "BreadcrumbList", "@id": `${canonical}#breadcrumb`, itemListElement: [
-      { "@type": "ListItem", position: 1, name: "AI 中转站推荐", item: `${ORIGIN}/` },
+      { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${ORIGIN}/` },
       { "@type": "ListItem", position: 2, name: topic.label, item: canonical },
     ],
   }, {
@@ -637,11 +637,11 @@ function renderTopicPage({ topic, page, totalPages, sites, allMatches, topicPage
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = first + sites.length - 1;
   const title = page === 1
-    ? `${topic.label}数据索引｜${allMatches.length} 家公开资料候选站`
-    : `${topic.label}数据索引第 ${page} 页｜候选 ${first}–${last}`;
+    ? `${topic.label}数据排名｜${allMatches.length} 家按统一评分排序（可复核）`
+    : `${topic.label}数据排名第 ${page} 页｜候选 ${first}–${last}`;
   const description = page === 1
-    ? `${topic.label}数据索引按统一评分展示 ${allMatches.length} 家公开资料候选站，列出评分覆盖度、在线率、延迟、模型与服务政策，便于复核数据而非照搬宣传简介。`
-    : `${topic.label}数据索引第 ${page} 页，展示候选范围 ${first} 至 ${last} 的综合分、字段覆盖度与公开指标。`;
+    ? `${topic.label}数据排名按同一套公开公式给 ${allMatches.length} 家公开资料候选站打分，列出综合分、评分覆盖度、在线率、延迟、模型与服务政策，说明每个名次由哪些字段支撑。`
+    : `${topic.label}数据排名第 ${page} 页，展示候选范围 ${first} 至 ${last} 的综合分、字段覆盖度、在线率、延迟和模型数量，排序规则与首页一致，可对着公开字段逐条复算。`;
   const faq = topicFaq(topic);
   const jsonLd = renderTopicStructuredData({ topic, canonical, title, description, sites, totalMatches: allMatches.length, updatedDate });
   const root = page === 1 ? ".." : "../../..";
@@ -661,7 +661,7 @@ function renderTopicPage({ topic, page, totalPages, sites, allMatches, topicPage
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:site_name" content="AI 中转站推荐" />
+    <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:image" content="${ORIGIN}/assets/og-image.svg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -684,9 +684,9 @@ function renderTopicPage({ topic, page, totalPages, sites, allMatches, topicPage
       <nav aria-label="主要导航"><a href="${root}/#ranking">数据榜</a><a href="${root}/#topics">模型索引</a><a href="${root}/methodology/">评分方法</a></nav>
     </header>
     <main id="main">
-      <nav class="breadcrumbs" aria-label="面包屑"><a href="${root}/">AI 中转站推荐</a><span aria-hidden="true">/</span><a href="${root}/${topic.slug}/">${escapeHtml(topic.label)}</a>${page > 1 ? `<span aria-hidden="true">/</span><span aria-current="page">第 ${page} 页</span>` : ""}</nav>
+      <nav class="breadcrumbs" aria-label="面包屑"><a href="${root}/">${SITE_NAME}</a><span aria-hidden="true">/</span><a href="${root}/${topic.slug}/">${escapeHtml(topic.label)}</a>${page > 1 ? `<span aria-hidden="true">/</span><span aria-current="page">第 ${page} 页</span>` : ""}</nav>
       <section class="hero topic-hero">
-        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>推荐与对比</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a></div></div>
+        <div class="hero__copy"><p class="eyebrow">MODEL DIRECTORY · ${updatedDate.replaceAll("-", ".")}</p><h1>${escapeHtml(topic.label)}<br /><em>统一评分与字段复核</em></h1><p class="hero-copy">${escapeHtml(topic.intro)}</p><p class="hero-copy">这一页把同一套评分公式套在该模型相关的站点上：权重、归一化边界和缺失值处理与首页一致，任何名次都能对着公开字段逐条复算。</p><div class="hero-actions"><a href="#topic-ranking">查看候选站</a><a href="#topic-guide">阅读专项指南</a></div></div>
         <aside class="hero__panel" aria-label="专题概览"><p>公开资料匹配</p><strong>${allMatches.length}</strong><span>家 ${escapeHtml(topic.label)}</span><dl><div><dt>专题页</dt><dd>${page} / ${totalPages}</dd></div><div><dt>本页范围</dt><dd>${first}–${last}</dd></div><div><dt>更新时间</dt><dd>${updatedDate}</dd></div></dl></aside>
       </section>
 
@@ -740,7 +740,7 @@ function renderStructuredData({ page, canonical, title, description, sites, tota
   const graph = [];
   const breadcrumbId = `${canonical}#breadcrumb`;
   const breadcrumbItems = [
-    { "@type": "ListItem", position: 1, name: "AI 中转站推荐", item: `${ORIGIN}/` },
+    { "@type": "ListItem", position: 1, name: SITE_NAME, item: `${ORIGIN}/` },
   ];
   if (page > 1) {
     breadcrumbItems.push({ "@type": "ListItem", position: 2, name: `第 ${page} 页`, item: canonical });
@@ -750,7 +750,7 @@ function renderStructuredData({ page, canonical, title, description, sites, tota
       "@type": "WebSite",
       "@id": `${ORIGIN}/#website`,
       url: `${ORIGIN}/`,
-      name: "AI 中转站推荐",
+      name: SITE_NAME,
       description: "AI API 中转站排名、服务指标与选择指南。",
       inLanguage: "zh-CN",
     });
@@ -776,7 +776,7 @@ function renderStructuredData({ page, canonical, title, description, sites, tota
   graph.push({
     "@type": "ItemList",
     "@id": `${canonical}#ranking`,
-    name: page === 1 ? "AI 中转站推荐" : `AI 中转站推荐第 ${page} 页`,
+    name: page === 1 ? SITE_NAME : `${SITE_NAME}第 ${page} 页`,
     numberOfItems: totalSites,
     itemListOrder: "https://schema.org/ItemListOrderAscending",
     itemListElement: sites.map((site) => ({
@@ -810,20 +810,20 @@ function renderPage({ page, totalPages, sites, allSites, topicPages, updatedDate
   const first = (page - 1) * PAGE_SIZE + 1;
   const last = first + sites.length - 1;
   const title = page === 1
-    ? `AI 中转站数据榜｜${allSites.length} 家公开资料评分索引`
-    : `AI 中转站数据榜第 ${page} 页｜排名 ${first}–${last}`;
+    ? `AI 中转站排名规则与数据榜｜${allSites.length} 家统一评分·可复核（${updatedDate.replaceAll("-", ".")}）`
+    : `AI 中转站数据榜第 ${page} 页｜排名 ${first}–${last} 的综合分与覆盖度`;
   const description = page === 1
-    ? `AI 中转站数据榜以统一公式重排 ${allSites.length} 家公开资料站点，展示综合分、评分覆盖度、在线率、延迟、模型数量与服务政策，并公开缺失值处理方法。`
-    : `AI 中转站数据榜第 ${page} 页，查看排名 ${first} 至 ${last} 的综合分、字段覆盖度及结构化公开指标。`;
+    ? `AI 中转站数据榜用一套公开公式给 ${allSites.length} 家站点排名：在线率、延迟、评价、模型覆盖、支付、退款与发票各占固定权重，缺失字段不记零分，同时公布评分覆盖度与缺失值处理方式，名次可逐条复算。`
+    : `AI 中转站数据榜第 ${page} 页，列出排名 ${first} 至 ${last} 的综合分、评分覆盖度、在线率、延迟、模型数量与服务政策，便于核对数据而不是照抄宣传简介。`;
   const relations = pageRelations(page, totalPages);
   const jsonLd = renderStructuredData({ page, canonical, title, description, sites, totalSites: allSites.length, updatedDate });
   const hero = page === 1
     ? `<p class="eyebrow">OPEN DATA RANKING · ${updatedDate.replaceAll("-", ".")}</p>
-          <h1>AI 中转站<br /><em>数据榜</em></h1>
-          <p class="hero-copy">同一套公式处理所有站点：缺失字段不记零分，证据越少，分数越向中性值收缩。每条说明由结构化事实生成，不照搬来源宣传文字。</p>
+          <h1>AI 中转站排名<br /><em>数据榜与评分规则</em></h1>
+          <p class="hero-copy">同一套公式处理所有站点：缺失字段不记零分，证据越少，分数越向中性值收缩。每条说明由结构化事实生成，不照搬来源宣传文字，名次可以逐条复算。</p>
           <div class="hero-actions"><a href="#ranking">查看数据表</a><a href="./methodology/">核对评分公式</a></div>`
     : `<p class="eyebrow">RANKING PAGE ${String(page).padStart(2, "0")} · ${updatedDate.replaceAll("-", ".")}</p>
-          <h1>AI 中转站推荐<br /><em>第 ${page} 页</em></h1>
+          <h1>${SITE_NAME}<br /><em>第 ${page} 页</em></h1>
           <p class="hero-copy">本页展示综合排名 ${first}–${last}。需要先了解选择方法？<a href="${root}/#guide">返回首页阅读完整指南</a>。</p>`;
   return `<!doctype html>
 <html lang="zh-CN">
@@ -838,7 +838,7 @@ function renderPage({ page, totalPages, sites, allSites, topicPages, updatedDate
     <meta property="og:title" content="${escapeHtml(title)}" />
     <meta property="og:description" content="${escapeHtml(description)}" />
     <meta property="og:url" content="${canonical}" />
-    <meta property="og:site_name" content="AI 中转站推荐" />
+    <meta property="og:site_name" content="${SITE_NAME}" />
     <meta property="og:locale" content="zh_CN" />
     <meta property="og:image" content="${ORIGIN}/assets/og-image.svg" />
     <meta name="twitter:card" content="summary_large_image" />
@@ -894,8 +894,8 @@ ${page === 1 ? `${renderTopicDirectory(topicPages)}\n\n${homeGuide()}` : `      
 
 function renderMethodology({ sites, updatedDate }) {
   const canonical = `${ORIGIN}/methodology/`;
-  const title = `数据评分方法与字段说明｜${SITE_NAME}`;
-  const description = `公开 AI 中转站数据榜的评分权重、归一化边界、缺失值处理、覆盖度收缩、确定性排序和每页 40 条规则。`;
+  const title = `中转站排名规则：${sites.length} 家统一评分公式与字段说明｜${SITE_NAME}`;
+  const description = `中转站排名规则全公开：在线率、延迟、评价、模型覆盖、支付、退款与发票的评分权重，归一化边界，缺失值处理，覆盖度收缩，确定性排序与平局处理，按此公式可以逐条复算 ${sites.length} 家站点的名次。`;
   const jsonLd = JSON.stringify({ "@context": "https://schema.org", "@graph": [
     { "@type": "WebSite", "@id": `${ORIGIN}/#website`, url: `${ORIGIN}/`, name: SITE_NAME, inLanguage: "zh-CN" },
     { "@type": "WebPage", "@id": `${canonical}#webpage`, url: canonical, name: title, description, dateModified: updatedDate, inLanguage: "zh-CN", isPartOf: { "@id": `${ORIGIN}/#website` } },
