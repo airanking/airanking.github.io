@@ -13,6 +13,12 @@ export function localeConfig(locale) {
   return LOCALES[locale];
 }
 
+export function topicSlug(locale, topicIdOrSlug) {
+  localeConfig(locale);
+  const id = String(topicIdOrSlug || "").replace(/-(?:zhongzhuanzhan|api-proxy)$/, "");
+  return locale === "zh" ? `${id}-zhongzhuanzhan` : `${id}-api-proxy`;
+}
+
 // A page identity is shared by all translations and English compatibility routes.
 export function pagePath(locale, page = { kind: "home" }, canonical = false) {
   const config = localeConfig(locale);
@@ -21,8 +27,8 @@ export function pagePath(locale, page = { kind: "home" }, canonical = false) {
   const suffix = number > 1 ? `page/${number}/` : "";
   switch (page.kind) {
     case "home": return `${base}/${suffix}`;
-    case "topic": return `${base}/${page.slug}/${suffix}`;
-    case "site": return `${locale === "zh" ? "" : config.base}/sites/${encodeURIComponent(page.slug)}/`;
+    case "topic": return `${base}/${topicSlug(locale, page.topicId || page.slug)}/${suffix}`;
+    case "site": return `${base}/sites/${encodeURIComponent(page.slug)}/`;
     case "guide": return `${base}/guides/${page.slug}/`;
     case "guides": return `${base}/guides/`;
     case "methodology": return `${base}/methodology/`;
@@ -37,6 +43,10 @@ export function alternates(page) {
 
 export function siteSlug(site) {
   return new URL(site.url).pathname.split("/").filter(Boolean).at(-1) || "site";
+}
+
+export function hasRichProfile(site) {
+  return site.uptime !== null || site.latencyMs !== null || (Array.isArray(site.models) && site.models.length > 0);
 }
 
 export function outboundUrl(value, locale = "en") {

@@ -4,7 +4,7 @@ import path from "node:path";
 import test from "node:test";
 import { fileURLToPath } from "node:url";
 import { normalizeSite, rankSites, scoreSite } from "../scripts/build.mjs";
-import { ORIGIN as origin, LOCALES, LOCALE_IDS, alternates, outboundUrl, pagePath, siteSlug } from "../scripts/locales.mjs";
+import { ORIGIN as origin, LOCALES, LOCALE_IDS, alternates, hasRichProfile, outboundUrl, pagePath, siteSlug } from "../scripts/locales.mjs";
 import { TEXT, TOPICS } from "../scripts/content.mjs";
 import { EDITORIAL } from "../scripts/editorial.mjs";
 
@@ -16,8 +16,9 @@ const source = data.sites.map(normalizeSite)
     candidate.name.toLowerCase() === site.name.toLowerCase() || candidate.url === site.url) === index)
   .slice(0, 500);
 const ranked = rankSites(source, data.updatedDate);
+const richRanked = ranked.filter(hasRichProfile);
 const totalPages = Math.ceil(source.length / 40);
-const topicSites = new Map(TOPICS.map((topic) => [topic.slug, ranked.filter((site) =>
+const topicSites = new Map(TOPICS.map((topic) => [topic.id, ranked.filter((site) =>
   topic.terms.some((term) => [site.name, site.description, ...site.models].join(" ").toLowerCase().includes(term)))]));
 
 // Keep one filesystem inventory and one read per file for the entire ~2,200-page tree.
@@ -61,9 +62,12 @@ function tags(html, name) { return [...html.matchAll(new RegExp(`<${name}\\b[^>]
 function hasClass(tag, name) { return (tag.class || "").split(/\s+/).includes(name); }
 function jsonLd(html) {
   const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/g)];
-  assert.equal(scripts.length, 1, "only static JSON-LD, no executable scripts");
-  assert.equal(attributes(scripts[0][1]).type, "application/ld+json");
-  return JSON.parse(scripts[0][2]);
+  const ldScripts = scripts.filter(([, attrs]) => attributes(attrs).type === "application/ld+json");
+  assert.equal(ldScripts.length, 1, "exactly one JSON-LD block");
+  const otherScripts = scripts.filter(([, attrs]) => attributes(attrs).type !== "application/ld+json");
+  assert.equal(otherScripts.length, 1, "only Baidu Tongji analytics script alongside JSON-LD");
+  assert.ok(otherScripts[0][2].includes("hm.baidu.com/hm.js?3d6633a4dcec220780c0e0a0c60c994d"), "must include restored Baidu Tongji script");
+  return JSON.parse(ldScripts[0][2]);
 }
 function rankingRows(html) {
   return [...html.matchAll(/<tr\b([^>]*)>([\s\S]*?)<\/tr>/g)]
@@ -84,18 +88,17 @@ function rankingRows(html) {
 
 const expectedPages = new Map();
 function addPage(locale, identity, sites) {
-  const canonical = `${origin}${pagePath(locale, identity, true)}`;
-  for (const route of new Set([pagePath(locale, identity), pagePath(locale, identity, true)])) {
-    assert.ok(!expectedPages.has(routeFile(route)), `duplicate generated route: ${route}`);
-    expectedPages.set(routeFile(route), { locale, identity, route, canonical, sites });
-  }
+  const route = pagePath(locale, identity, true);
+  const canonical = `${origin}${route}`;
+  assert.ok(!expectedPages.has(routeFile(route)), `duplicate generated route: ${route}`);
+  expectedPages.set(routeFile(route), { locale, identity, route, canonical, sites });
 }
 for (const locale of LOCALE_IDS) {
   for (let page = 1; page <= totalPages; page++) addPage(locale, { kind: "home", page }, ranked);
-  for (const [slug, sites] of topicSites) {
-    for (let page = 1; page <= Math.max(1, Math.ceil(sites.length / 40)); page++) addPage(locale, { kind: "topic", slug, page }, sites);
+  for (const [topicId, sites] of topicSites) {
+    for (let page = 1; page <= Math.max(1, Math.ceil(sites.length / 40)); page++) addPage(locale, { kind: "topic", topicId, page }, sites);
   }
-  for (const site of ranked) addPage(locale, { kind: "site", slug: siteSlug(site) }, [site]);
+  for (const site of richRanked) addPage(locale, { kind: "site", slug: siteSlug(site) }, [site]);
   for (const kind of ["methodology", "vocabulary", "guides"]) addPage(locale, { kind });
   for (const guide of EDITORIAL[locale].guides) addPage(locale, { kind: "guide", slug: guide.slug });
 }
@@ -166,8 +169,8 @@ test("all localized and alias ranking pages preserve deterministic 40-row semant
     if (pagination) {
       assert.equal(text(pagination[2].match(/<span\b[^>]*aria-current="page"[^>]*>([\s\S]*?)<\/span>/)?.[1] || ""), String(page), file);
       const hrefs = tags(pagination[2], "a").map(({ href }) => href);
-      if (page > 1) assert.ok(hrefs.includes(pagePath(locale, { ...identity, page: page - 1 })), file);
-      if (page < count) assert.ok(hrefs.includes(pagePath(locale, { ...identity, page: page + 1 })), file);
+      if (page > 1) assert.ok(hrefs.includes(pagePath(locale, { ...identity, page: page - 1 }, true)), file);
+      if (page < count) assert.ok(hrefs.includes(pagePath(locale, { ...identity, page: page + 1 }, true)), file);
     }
     assert.doesNotMatch(html, /ranking-detail-row|ranking-note|page-analysis|station-card|station-list/, file);
   }
@@ -188,6 +191,8 @@ test("every page has consistent static metadata, canonical language links and ex
     const html = await read(file);
     assert.ok(html.startsWith("<!doctype html>"), file);
     assert.equal(tags(html, "html")[0]?.lang, LOCALES[locale].lang, file);
+    assert.ok(html.includes(`<meta http-equiv="content-language" content="${LOCALES[locale].lang}">`), `${file}: missing content-language`);
+    assert.ok(!html.includes("github.com/hvoyai/awesome-ai-api"), `${file}: remove hvoyai github footprint`);
     assert.equal(tags(html, "h1").length, 1, file);
     assert.equal(tags(html, "main").filter((tag) => tag.id === "main").length, 1, file);
     assert.doesNotMatch(html, /<meta\b[^>]*(?:http-equiv="refresh"|name="keywords")|href="javascript:|\son[a-z]+\s*=/i, file);
@@ -290,11 +295,13 @@ test("sitemap contains exactly the unique canonical pages, never English aliases
   assert.ok(!locations.includes(`${origin}/404.html`));
   for (const location of locations) {
     assert.equal(new URL(location).origin, origin);
-    assert.doesNotMatch(location, /\/en\/(?!sites\/)|\/cn\/sites\/|\/page\/1\//);
+    assert.doesNotMatch(location, /\/en\/|\/page\/1\//);
     const target = routeFile(new URL(location).pathname);
     assert.equal(expectedPages.get(target)?.canonical, location, "sitemap target is self-canonical");
   }
+  assert.ok(xml.includes(`<lastmod>${data.updatedDate}</lastmod>`), "sitemap must include lastmod");
   assert.match(await read("robots.txt"), /Sitemap: https:\/\/airanking\.github\.io\/sitemap\.xml/);
+  assert.ok((await read("llms.txt")).includes("AI Ranking"));
 });
 
 test("all hvoyai links use the page locale and safe external-link attributes", async () => {
@@ -342,8 +349,8 @@ test("summaries and detail bodies contain evidence, not raw provider promotional
     }
     assert.equal(summaries.length, source.length);
     assert.ok(new Set(summaries).size >= source.length * 0.9);
-    for (const site of ranked) {
-      const file = routeFile(pagePath(locale, { kind: "site", slug: siteSlug(site) }));
+    for (const site of richRanked) {
+      const file = routeFile(pagePath(locale, { kind: "site", slug: siteSlug(site) }, true));
       const html = await read(file);
       assert.ok(text(html.match(/<h1>([\s\S]*?)<\/h1>/)?.[1] || "") === site.name, file);
       const body = text(html.match(/<body>([\s\S]*?)<\/body>/)?.[1] || "");
@@ -377,12 +384,12 @@ test("localized editorial content renders on home, topics, methodology, vocabula
     assert.match(vocabulary, /search-vocabulary__terms/);
     for (const term of e.vocabularyTerms) assert.ok(text(vocabulary).includes(term), locale);
     for (const topic of TOPICS) {
-      const html = text(await read(routeFile(pagePath(locale, { kind: "topic", slug: topic.slug }, true))));
+      const html = text(await read(routeFile(pagePath(locale, { kind: "topic", topicId: topic.id }, true))));
       for (const copy of [e.topicChecks[topic.id].intro, ...e.topicChecks[topic.id].checks]) assert.ok(html.includes(copy), `${locale}: ${topic.id}`);
     }
     const guideIndex = await read(routeFile(pagePath(locale, { kind: "guides" }, true)));
     for (const guide of e.guides) {
-      assert.ok(tags(guideIndex, "a").some(({ href }) => href === pagePath(locale, { kind: "guide", slug: guide.slug })), locale);
+      assert.ok(tags(guideIndex, "a").some(({ href }) => href === pagePath(locale, { kind: "guide", slug: guide.slug }, true)), locale);
       const html = text(await read(routeFile(pagePath(locale, { kind: "guide", slug: guide.slug }, true))));
       for (const section of guide.sections) {
         for (const copy of [section.title, ...(section.paragraphs || []), ...(section.bullets || [])]) assert.ok(html.includes(copy), `${locale}: ${guide.slug}`);

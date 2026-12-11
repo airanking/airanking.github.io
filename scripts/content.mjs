@@ -1,7 +1,7 @@
 export const TEXT = {
   en: {
-    ranking: "Rankings", topics: "Model index", topicSuffix: "API relay ranking", topicHeroEm: "Ranking and data checks", method: "Methodology", guides: "Guides", vocabulary: "Search vocabulary", language: "Language", skip: "Skip to main content",
-    homeTitle: "Compare AI API providers", homeH1: "Better questions.", homeEm: "Better AI choices.",
+    ranking: "Rankings", topics: "Model index", topicSuffix: "API Proxy Ranking 2026", topicHeroEm: "Ranking and data checks", method: "Methodology", guides: "Guides", vocabulary: "Search vocabulary", language: "Language", skip: "Skip to main content",
+    homeTitle: "Best AI API Proxies & Relays 2026: 500 Ranked", homeH1: "Better questions.", homeEm: "Better AI choices.",
     lead: "Compare AI API services with transparent scores, public evidence and practical buying guides. Build a shortlist, understand the gaps, then test what matters to you.",
     viewTable: "Explore the rankings", viewMethod: "How scoring works", collected: "Public listings", snapshot: "Data snapshot", page: "Page", range: "Records", updated: "Snapshot date",
     rankingTitle: "The evidence, side by side", tableCaption: "AI API providers {first}–{last} of {total}", rank: "Rank", provider: "Provider & evidence", score: "Data score", coverage: "Coverage", uptime: "Reported uptime", latency: "Reported latency", models: "Models", reviews: "Reviews", policy: "Policies", visit: "View source", profile: "Provider profile",
@@ -14,8 +14,8 @@ export const TEXT = {
     footer: "An index for informed decisions, not a promise of performance. Compare the evidence. Test with a small balance. Keep a backup.", source: "Source dataset", top: "Back to top", noResults: "No records", faq: "Questions before you commit", guideLabel: "Practical guide", readTime: "Decision notes", unknownPayment: "Other source-listed method; confirm with the provider", units: { ms: "ms", s: "s" },
   },
   es: {
-    ranking: "Ranking", topics: "Modelos", topicSuffix: "ranking de relays de API", topicHeroEm: "Ranking y verificación de datos", method: "Metodología", guides: "Guías", vocabulary: "Vocabulario de búsqueda", language: "Idioma", skip: "Saltar al contenido principal",
-    homeTitle: "Compara proveedores de API de IA", homeH1: "Mejores preguntas.", homeEm: "Mejores decisiones de IA.",
+    ranking: "Ranking", topics: "Modelos", topicSuffix: "Proxy API Ranking 2026", topicHeroEm: "Ranking y verificación de datos", method: "Metodología", guides: "Guías", vocabulary: "Vocabulario de búsqueda", language: "Idioma", skip: "Saltar al contenido principal",
+    homeTitle: "Proxies API de IA 2026: 500 Proveedores", homeH1: "Mejores preguntas.", homeEm: "Mejores decisiones de IA.",
     lead: "Compara servicios de API de IA con puntuaciones transparentes, datos públicos y guías prácticas. Prepara una lista, identifica lo que falta y prueba lo que necesitas.",
     viewTable: "Explorar el ranking", viewMethod: "Cómo se calcula", collected: "Registros públicos", snapshot: "Instantánea de datos", page: "Página", range: "Registros", updated: "Fecha de los datos",
     rankingTitle: "Los datos, lado a lado", tableCaption: "Proveedores de API de IA {first}–{last} de {total}", rank: "Puesto", provider: "Proveedor y datos", score: "Puntuación", coverage: "Cobertura", uptime: "Disponibilidad declarada", latency: "Latencia declarada", models: "Modelos", reviews: "Opiniones", policy: "Condiciones", visit: "Ver fuente", profile: "Perfil del proveedor",
@@ -28,8 +28,8 @@ export const TEXT = {
     footer: "Un índice para decidir con información, no una promesa de rendimiento. Compara los datos, prueba con un saldo pequeño y conserva una alternativa.", source: "Conjunto de datos de origen", top: "Volver arriba", noResults: "Sin registros", faq: "Preguntas antes de decidir", guideLabel: "Guía práctica", readTime: "Notas para decidir", unknownPayment: "Otro método registrado; confirma con el proveedor", units: { ms: "ms", s: "s" },
   },
   ru: {
-    ranking: "Рейтинг", topics: "Модели", topicSuffix: "рейтинг релеев API", topicHeroEm: "Рейтинг и проверка данных", method: "Методика", guides: "Руководства", vocabulary: "Поисковые термины", language: "Язык", skip: "Перейти к содержанию",
-    homeTitle: "Сравнение поставщиков API для ИИ", homeH1: "Точные вопросы.", homeEm: "Осознанный выбор ИИ.",
+    ranking: "Рейтинг", topics: "Модели", topicSuffix: "API прокси рейтинг 2026", topicHeroEm: "Рейтинг и проверка данных", method: "Методика", guides: "Руководства", vocabulary: "Поисковые термины", language: "Язык", skip: "Перейти к содержанию",
+    homeTitle: "Рейтинг AI API прокси 2026: 500 сервисов", homeH1: "Точные вопросы.", homeEm: "Осознанный выбор ИИ.",
     lead: "Сравнивайте сервисы API для ИИ по открытым данным, прозрачной оценке и практическим руководствам. Составьте список, выявите пробелы и проверьте важные для вас задачи.",
     viewTable: "Смотреть рейтинг", viewMethod: "Как устроена оценка", collected: "Открытые записи", snapshot: "Снимок данных", page: "Страница", range: "Записи", updated: "Дата снимка",
     rankingTitle: "Данные для сравнения", tableCaption: "Поставщики API для ИИ: {first}–{last} из {total}", rank: "Место", provider: "Поставщик и данные", score: "Оценка", coverage: "Полнота", uptime: "Заявленная доступность", latency: "Заявленная задержка", models: "Модели", reviews: "Отзывы", policy: "Условия", visit: "Источник", profile: "Профиль поставщика",
@@ -42,8 +42,8 @@ export const TEXT = {
     footer: "Справочник для осознанного выбора, а не гарантия качества. Сравните данные, начните с небольшой суммы и сохраните запасной вариант.", source: "Исходный набор данных", top: "Наверх", noResults: "Нет записей", faq: "Вопросы перед выбором", guideLabel: "Практическое руководство", readTime: "Заметки для выбора", unknownPayment: "Другой способ из источника; уточните у поставщика", units: { ms: "мс", s: "с" },
   },
   zh: {
-    ranking: "数据榜", topics: "模型索引", topicSuffix: "中转站排名", topicHeroEm: "中转站排名与数据复核", method: "评分方法", guides: "选型指南", vocabulary: "搜索词汇", language: "语言", skip: "跳到主要内容",
-    homeTitle: "AI 中转站排名规则与数据榜｜统一评分·可复核（2026）", homeH1: "AI 中转站排名", homeEm: "数据榜与评分规则",
+    ranking: "数据榜", topics: "模型索引", topicSuffix: "中转站排名 2026", topicHeroEm: "中转站排名与数据复核", method: "评分方法", guides: "选型指南", vocabulary: "搜索词汇", language: "语言", skip: "跳到主要内容",
+    homeTitle: "AI 中转站数据榜 2026｜500 家在线率与延迟评分", homeH1: "AI 中转站排名", homeEm: "数据榜与评分规则",
     lead: "用一套公开公式给中转站排名：在线率、延迟、评价、模型覆盖、支付、退款与发票各占固定权重，缺失字段不记零分。评分覆盖度与缺失值处理方式一并公布，每个名次都能对着公开字段逐条复算。",
     viewTable: "浏览数据榜", viewMethod: "了解评分方式", collected: "公开收录", snapshot: "数据快照", page: "页码", range: "记录范围", updated: "快照日期",
     rankingTitle: "中转站排名：让证据并排，而不是让宣传竞争", tableCaption: "AI API 服务商第 {first}–{last} 条，共 {total} 条", rank: "排名", provider: "服务商与资料", score: "数据评分", coverage: "覆盖度", uptime: "来源在线率", latency: "来源延迟", models: "模型", reviews: "评价", policy: "服务条款", visit: "查看来源", profile: "中转站档案",

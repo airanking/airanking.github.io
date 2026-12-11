@@ -1,0 +1,23 @@
+# AI Ranking (airanking.github.io)
+
+> Multilingual AI API proxy & LLM relay directory ranking 500 providers with transparent weighted scoring across English, Simplified Chinese, Russian, and Spanish (updated: 2026-12-11; 119 detailed provider profiles per language).
+
+## Language Hubs
+- [English: Best AI API Proxies & Relays 2026](https://airanking.github.io/)
+- [简体中文：AI 中转站数据榜与评分规则](https://airanking.github.io/cn/)
+- [Русский: Рейтинг AI API прокси 2026](https://airanking.github.io/ru/)
+- [Español: Proxies API de IA 2026](https://airanking.github.io/es/)
+
+## Model Proxy Directories (EN / ZH)
+- [GPT API Proxy (EN)](https://airanking.github.io/gpt-api-proxy/) · [GPT 中转站排名 (ZH)](https://airanking.github.io/cn/gpt-zhongzhuanzhan/)
+- [Claude API Proxy (EN)](https://airanking.github.io/claude-api-proxy/) · [Claude 中转站排名 (ZH)](https://airanking.github.io/cn/claude-zhongzhuanzhan/)
+- [Codex API Proxy (EN)](https://airanking.github.io/codex-api-proxy/) · [Codex 中转站排名 (ZH)](https://airanking.github.io/cn/codex-zhongzhuanzhan/)
+- [Gemini API Proxy (EN)](https://airanking.github.io/gemini-api-proxy/) · [Gemini 中转站排名 (ZH)](https://airanking.github.io/cn/gemini-zhongzhuanzhan/)
+- [DeepSeek API Proxy (EN)](https://airanking.github.io/deepseek-api-proxy/) · [DeepSeek 中转站排名 (ZH)](https://airanking.github.io/cn/deepseek-zhongzhuanzhan/)
+- [GLM API Proxy (EN)](https://airanking.github.io/glm-api-proxy/) · [GLM 中转站排名 (ZH)](https://airanking.github.io/cn/glm-zhongzhuanzhan/)
+- [Qwen API Proxy (EN)](https://airanking.github.io/qwen-api-proxy/) · [Qwen 中转站排名 (ZH)](https://airanking.github.io/cn/qwen-zhongzhuanzhan/)
+- [Kimi API Proxy (EN)](https://airanking.github.io/kimi-api-proxy/) · [Kimi 中转站排名 (ZH)](https://airanking.github.io/cn/kimi-zhongzhuanzhan/)
+
+## Methodology & Guides
+- [Scoring Methodology (EN)](https://airanking.github.io/methodology/) · [评分方法 (ZH)](https://airanking.github.io/cn/methodology/)
+- [Buying Guides (EN)](https://airanking.github.io/guides/) · [选型指南 (ZH)](https://airanking.github.io/cn/guides/)

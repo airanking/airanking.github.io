@@ -34,11 +34,11 @@ test("offline builds handle empty topics, prune only generated HTML, and repeat 
     await assert.rejects(readFile(obsolete), { code: "ENOENT" });
     await assert.rejects(readFile(path.join(directory, "ru/sites/fixture-40/index.html")), { code: "ENOENT" });
     await assert.rejects(readFile(path.join(directory, "page/2/index.html")), { code: "ENOENT" });
-    await assert.rejects(readFile(path.join(directory, "ru/gpt-zhongzhuanzhan/page/2/index.html")), { code: "ENOENT" });
+    await assert.rejects(readFile(path.join(directory, "ru/gpt-api-proxy/page/2/index.html")), { code: "ENOENT" });
     assert.equal(await readFile(note, "utf8"), "Keep this user file.");
     assert.match(await readFile(custom, "utf8"), /User-authored/);
-    for (const locale of ["en", "es", "ru", "cn"]) {
-      const empty = await readFile(path.join(directory, locale, "kimi-zhongzhuanzhan/index.html"), "utf8");
+    for (const rel of ["kimi-api-proxy/index.html", "es/kimi-api-proxy/index.html", "ru/kimi-api-proxy/index.html", "cn/kimi-zhongzhuanzhan/index.html"]) {
+      const empty = await readFile(path.join(directory, rel), "utf8");
       assert.match(empty, /class="empty-state"/);
       assert.doesNotMatch(empty, /class="ranking-row"/);
       assert.match(empty, /class="topic-checks"|class="editorial-section topic-checks"/);

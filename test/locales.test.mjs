@@ -28,13 +28,11 @@ test("locale registry defines the four public languages and exact brand", () => 
   }
 });
 
-test("page identities preserve English aliases and legacy Chinese detail routes", () => {
+test("page identities use localized topic slugs and consistent site routes", () => {
   const cases = [
     [{ kind: "home" }, "/"],
     [{ kind: "home", page: 1 }, "/"],
     [{ kind: "home", page: 13 }, "/page/13/"],
-    [{ kind: "topic", slug: "gpt-zhongzhuanzhan" }, "/gpt-zhongzhuanzhan/"],
-    [{ kind: "topic", slug: "gpt-zhongzhuanzhan", page: 2 }, "/gpt-zhongzhuanzhan/page/2/"],
     [{ kind: "guides" }, "/guides/"],
     [{ kind: "guide", slug: "choosing-a-provider" }, "/guides/choosing-a-provider/"],
     [{ kind: "methodology" }, "/methodology/"],
@@ -53,17 +51,23 @@ test("page identities preserve English aliases and legacy Chinese detail routes"
       { locale: "zh", lang: "zh-CN", url: `${ORIGIN}/cn${suffix}` },
     ]);
   }
+  assert.deepEqual(alternates({ kind: "topic", topicId: "gpt" }), [
+    { locale: "en", lang: "en", url: `${ORIGIN}/gpt-api-proxy/` },
+    { locale: "es", lang: "es", url: `${ORIGIN}/es/gpt-api-proxy/` },
+    { locale: "ru", lang: "ru", url: `${ORIGIN}/ru/gpt-api-proxy/` },
+    { locale: "zh", lang: "zh-CN", url: `${ORIGIN}/cn/gpt-zhongzhuanzhan/` },
+  ]);
   for (const slug of ["yundulol", "provider with spaces", "测试", "a/b?#"]) {
     const identity = { kind: "site", slug };
     for (const locale of localeIds) {
-      const expected = `${locale === "zh" ? "" : `/${locale}`}/sites/${encodeURIComponent(slug)}/`;
-      assert.equal(pagePath(locale, identity), expected);
-      assert.equal(pagePath(locale, identity, true), expected);
+      const base = locale === "zh" ? "/cn" : `/${locale}`;
+      assert.equal(pagePath(locale, identity), `${base}/sites/${encodeURIComponent(slug)}/`);
+      assert.equal(pagePath(locale, identity, true), `${locale === "en" ? "" : base}/sites/${encodeURIComponent(slug)}/`);
     }
   }
   assert.deepEqual(alternates({ kind: "site", slug: "yundulol" }).map(({ url }) => url), [
-    `${ORIGIN}/en/sites/yundulol/`, `${ORIGIN}/es/sites/yundulol/`,
-    `${ORIGIN}/ru/sites/yundulol/`, `${ORIGIN}/sites/yundulol/`,
+    `${ORIGIN}/sites/yundulol/`, `${ORIGIN}/es/sites/yundulol/`,
+    `${ORIGIN}/ru/sites/yundulol/`, `${ORIGIN}/cn/sites/yundulol/`,
   ]);
   assert.equal(siteSlug({ url: "https://www.hvoyai.com/en/sites/yundulol/?ref=x#details" }), "yundulol");
   assert.throws(() => pagePath("en", { kind: "unknown" }), /Unknown page kind/);

@@ -42,7 +42,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -- data.json index.html page en es ru cn sites guides methodology search-vocabulary *-zhongzhuanzhan sitemap.xml robots.txt 404.html assets/styles.min.css
+          git add -A -- data.json index.html page es ru cn sites guides methodology search-vocabulary *-api-proxy sitemap.xml robots.txt llms.txt 404.html assets/styles.min.css
           if git diff --cached --quiet; then
             echo "No changes"
             exit 0
