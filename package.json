@@ -1,0 +1,16 @@
+{
+  "name": "airanking-static-site",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build.mjs --prepare && node scripts/build-localized.mjs",
+    "sync": "node scripts/build.mjs --sync --prepare && node scripts/build-localized.mjs",
+    "translate": "node scripts/translate.mjs",
+    "build:localized": "node scripts/build-localized.mjs",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}
