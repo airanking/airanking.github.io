@@ -71,7 +71,7 @@ Español  https://www.hvoyai.com/es/sites/9527codes/
 
 ## GitHub Pages
 
-首次构建先设置 `EXPORT_DATA_API_KEY` 并运行 `npm run sync`。`npm run build` 和 `npm test` 需要已有本地快照。原始数据仅在本地或临时 runner 中使用，不提交。工作流每次从接口构建，校验后由 `python3 -I scripts/package-pages.py` 将 sitemap 对应页面及指定资源打包到空的 `dist/`，不回写仓库。只预览或发布 `dist/`，不要把仓库根目录作为公开站点。
+首次构建先设置 `EXPORT_DATA_API_KEY` 并运行 `npm run sync`。`npm run build` 和 `npm test` 需要已有本地快照。原始数据仅在本地或临时 runner 中使用，不提交。工作流每次从接口构建，校验后由 `python3 -I scripts/package-pages.py` 将 sitemap 对应页面、沿 `rel="next"` 找到的后续分页及指定资源打包到空的 `dist/`，不回写仓库。只预览或发布 `dist/`，不要把仓库根目录作为公开站点。
 
 Pages 的 Source 选择 **GitHub Actions**。`.github/workflows/update-site.yml` 每天北京时间 09:45、13:45、17:45、21:45 同步数据、构建、测试并部署，也支持手动触发。生成清单覆盖俄语、指南、搜索词汇、404、robots 和压缩 CSS。
 

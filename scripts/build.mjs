@@ -938,10 +938,10 @@ export function minifyCss(css) {
   return `${minified}\n`;
 }
 
-function renderSitemap(totalPages, topicPages, updatedDate) {
+function renderSitemap(topicPages, updatedDate) {
   const urls = [
-    ...Array.from({ length: totalPages }, (_, index) => `${ORIGIN}${pagePath(index + 1)}`),
-    ...topicPages.flatMap(({ topic, totalPages: pages }) => Array.from({ length: pages }, (_, index) => `${ORIGIN}${topicPagePath(topic, index + 1)}`)),
+    `${ORIGIN}${pagePath(1)}`,
+    ...topicPages.filter(({ totalPages }) => totalPages > 0).map(({ topic }) => `${ORIGIN}${topicPagePath(topic, 1)}`),
     `${ORIGIN}/methodology/`,
   ];
   return `<?xml version="1.0" encoding="UTF-8"?>
@@ -950,7 +950,7 @@ ${urls.map((url, index) => `  <url>
     <loc>${url}</loc>
     <lastmod>${updatedDate}</lastmod>
     <changefreq>daily</changefreq>
-    <priority>${index === 0 ? "1.0" : index < totalPages ? "0.8" : "0.9"}</priority>
+    <priority>${index === 0 ? "1.0" : "0.9"}</priority>
   </url>`).join("\n")}
 </urlset>
 `;
@@ -1009,7 +1009,7 @@ async function build() {
     }
   }
   await atomicWrite(path.join(ROOT, "methodology", "index.html"), minifyHtml(renderMethodology({ sites, updatedDate })));
-  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(totalPages, topicPages, updatedDate));
+  await atomicWrite(path.join(ROOT, "sitemap.xml"), renderSitemap(topicPages, updatedDate));
   process.stdout.write(`已生成 ${totalPages} 个榜单分页、${topicPages.reduce((sum, item) => sum + item.totalPages, 0)} 个专题分页，共 ${sites.length} 个站点；数据日期 ${updatedDate}\n`);
 }
 

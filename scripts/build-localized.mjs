@@ -13,7 +13,7 @@ const TOUTIAO_HOME = `<meta name="bytedance-verification-code" content="rKjd+3ok
 const BAIDU_TONGJI_SCRIPT = `<script>var _hmt=_hmt||[];(function(){var hm=document.createElement("script");hm.src="https://hm.baidu.com/hm.js?3d6633a4dcec220780c0e0a0c60c994d";var s=document.getElementsByTagName("script")[0];s.parentNode.insertBefore(hm,s);})();</script>`;
 const numbers = Object.fromEntries(LOCALE_IDS.map((locale) => [locale, new Intl.NumberFormat(LOCALES[locale].intl, { maximumFractionDigits: 1 })]));
 const generated = new Set();
-const canonicalUrls = new Set();
+const sitemapUrls = new Set();
 
 function esc(value) { return String(value ?? "").replaceAll("&", "&amp;").replaceAll("<", "&lt;").replaceAll(">", "&gt;").replaceAll('"', "&quot;").replaceAll("'", "&#039;"); }
 function num(value, locale) { return numbers[locale].format(value); }
@@ -181,7 +181,7 @@ async function write(target, content) {
 async function emit(locale, identity, html) {
   const canonical = pagePath(locale, identity, true);
   await write(`${canonical.slice(1)}index.html`, html);
-  canonicalUrls.add(`${ORIGIN}${canonical}`);
+  if ((identity.page ?? 1) === 1) sitemapUrls.add(`${ORIGIN}${canonical}`);
 }
 // Remove only obsolete generated HTML and empty directories left behind.
 async function prune(directory) {
@@ -233,7 +233,7 @@ for (const locale of LOCALE_IDS) {
 }
 await write("assets/styles.min.css", minifyCss(await readFile(path.join(ROOT, "assets/styles.css"), "utf8")));
 await write("llms.txt", renderLlmsTxt(updatedDate, richSites.length));
-await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...canonicalUrls].sort().map((url) => `  <url><loc>${esc(url)}</loc><lastmod>${updatedDate}</lastmod></url>`).join("\n")}\n</urlset>\n`);
+await write("sitemap.xml", `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${[...sitemapUrls].sort().map((url) => `  <url><loc>${esc(url)}</loc><lastmod>${updatedDate}</lastmod></url>`).join("\n")}\n</urlset>\n`);
 await write("robots.txt", `User-agent: *\nAllow: /\nSitemap: ${ORIGIN}/sitemap.xml\n`);
 await write("404.html", shell({ locale: "en", page: { kind: "home" }, title: `Page not found | ${BRAND}`, description: "This address is not in the AI Ranking directory.", updatedDate, noindex: true, body: `<main id="main" tabindex="-1"><section class="methodology not-found"><p class="eyebrow">404 / AI Ranking</p><h1>This page is off the list.</h1><p>The address may have changed. Choose a language to return to the rankings.</p><div class="hero-actions">${LOCALE_IDS.map((locale) => `<a href="${pagePath(locale, { kind: "home" }, true)}" lang="${LOCALES[locale].lang}">${LOCALES[locale].label}</a>`).join("")}</div></section></main>` }));
 for (const directory of ["en", "es", "ru", "cn", "sites", "page", "guides", "methodology", "search-vocabulary", ...TOPICS.map((t) => `${t.id}-zhongzhuanzhan`), ...TOPICS.map((t) => `${t.id}-api-proxy`)]) {
@@ -243,4 +243,4 @@ for (const directory of ["en", "es", "ru", "cn", "sites", "page", "guides", "met
     if (!remaining.length) await rm(path.join(ROOT, directory), { recursive: true, force: true });
   } catch { /* ignore */ }
 }
-process.stdout.write(`Generated ${canonicalUrls.size} canonical pages (${richSites.length} rich profiles/lang) in ${LOCALE_IDS.length} languages; snapshot ${updatedDate}\n`);
+process.stdout.write(`Listed ${sitemapUrls.size} canonical pages in sitemap (${richSites.length} rich profiles/lang) in ${LOCALE_IDS.length} languages; snapshot ${updatedDate}\n`);

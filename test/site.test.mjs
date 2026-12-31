@@ -288,10 +288,12 @@ test("all output internal hrefs, fragments and hreflang destinations exist", asy
   }
 });
 
-test("sitemap contains exactly the unique canonical pages, never English aliases or 404", async () => {
+test("sitemap contains exactly the non-paginated canonical pages, never English aliases or 404", async () => {
   const xml = await read("sitemap.xml");
   const locations = [...xml.matchAll(/<loc>([^<]+)<\/loc>/g)].map((match) => decode(match[1]));
-  const canonicalUrls = new Set([...expectedPages.values()].map(({ canonical }) => canonical));
+  const canonicalUrls = new Set([...expectedPages.values()]
+    .filter(({ route }) => !/\/page\/\d+\/$/.test(route))
+    .map(({ canonical }) => canonical));
   assert.equal(locations.length, new Set(locations).size, "no duplicate sitemap entries");
   assert.deepEqual([...locations].sort(), [...canonicalUrls].sort());
   assert.ok(locations.includes(`${origin}/`));
